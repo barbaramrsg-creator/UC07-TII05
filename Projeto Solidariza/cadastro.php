@@ -20,6 +20,7 @@
             <fieldset class="grupo-secao">
                 <legend>Dados pessoais e Acesso</legend>
 
+                <!-- NOME -->
                 <div class="grupo-input">
                     <label for="nome">Nome completo</label>
                     <input
@@ -33,6 +34,7 @@
                     >
                 </div>
 
+                <!-- E-MAIL -->
                 <div class="grupo-input">
                     <label for="email">E-mail</label>
                     <input
@@ -45,7 +47,10 @@
                         required
                     >
                 </div>
+
+                <!-- SENHAS -->
                 <div class="linha-dupla">
+
                     <div class="grupo-input">
                         <label for="senha">Senha</label>
                         <input
@@ -65,37 +70,53 @@
                             type="password"
                             id="confirmar-senha"
                             name="confirmar_senha"
-                            placeholder="Minimo 6 caracteres"
-                            minlength="6"
+                            placeholder="Confirme sua senha"
                             required
                         >
-                        <small id="erro-senha" class="mensagem-erro"></small>
+
+                        <small
+                            id="erro-senha"
+                            class="mensagem-erro"
+                            aria-live="polite"
+                        ></small>
                     </div>
 
                 </div>
 
             </fieldset>
 
+            <!-- ENDEREÇO -->
             <fieldset class="grupo-secao">
                 <legend>Endereço para coleta</legend>
 
                 <div class="linha-dupla">
 
+                    <!-- CEP -->
                     <div class="grupo-input">
                         <label for="cep">CEP</label>
+
                         <input
                             type="text"
                             id="cep"
                             name="cep"
                             placeholder="Ex: 12345-678"
                             maxlength="9"
+                            inputmode="numeric"
+                            pattern="[0-9]{5}-[0-9]{3}"
+                            autocomplete="postal-code"
                             required
                         >
-                        <small id="cep-status" class="texto-ajuda">
+
+                        <small
+                            id="cep-status"
+                            class="texto-ajuda"
+                            aria-live="polite"
+                        >
                             Digite o CEP para preenchimento automático.
                         </small>
                     </div>
 
+                    <!-- BAIRRO -->
                     <div class="grupo-input">
                         <label for="bairro">Bairro</label>
                         <input
@@ -109,6 +130,7 @@
 
                 </div>
 
+                <!-- LOGRADOURO -->
                 <div class="grupo-input">
                     <label for="logradouro">Logradouro</label>
                     <input
@@ -123,6 +145,7 @@
 
                 <div class="linha-dupla">
 
+                    <!-- CIDADE -->
                     <div class="grupo-input">
                         <label for="localidade">Cidade</label>
                         <input
@@ -135,6 +158,7 @@
                         >
                     </div>
 
+                    <!-- ESTADO -->
                     <div class="grupo-input">
                         <label for="uf">Estado</label>
                         <input
@@ -151,6 +175,7 @@
 
             </fieldset>
 
+            <!-- BOTÃO -->
             <button type="submit" class="btn-sustentavel btn-grande">
                 Cadastrar
             </button>
