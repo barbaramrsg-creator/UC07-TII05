@@ -1,7 +1,8 @@
-# Ignorar arquivos de configuração do banco de dados e do sistema 
-
+# Ignorar arquivos de configuração do banco de dados
 config/conexao.php
-config/conexao_exemplo
+config/conexao_exemplo.php
+
+# Arquivos do sistema
 .DS_Store
 Thumbs.db
 .vscode/
