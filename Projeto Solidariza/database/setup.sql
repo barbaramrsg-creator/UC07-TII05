@@ -36,6 +36,13 @@ SELECT @@hostname, @@port, DATABASE();
 
 SELECT * FROM usuarios;
 
+describe campanhas;
+
+insert into campanhas (titulo, descricao, status) values
+('Campanha de agasalho', 'Arrecadação de roupas de inverno, cobertores e calçados em bom estado', 'ativa'),
+('Cesta básica solidária', 'Doe alimentos não pereciveis e itens de higine para a montagem da cesta.', 'ativa'),
+('Moveis que transformam', 'Doe moveis usados e eletrodomésticos em bom estado.', 'ativa');
+
 
 
 
