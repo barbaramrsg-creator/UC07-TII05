@@ -10,15 +10,25 @@ if (formCadastro) {
     const erroSenha = document.getElementById('erro-senha');
     const msgCepStatus = document.getElementById('cep-status');
 
+    const btnEnviar = formCadastro.querySelector('button[type="submit"], input[type="submit"]');
+
     const campoLogradouro = document.getElementById('logradouro');
     const campoBairro = document.getElementById('bairro');
     const campoLocalidade = document.getElementById('localidade');
 
-    let cepValido = false;
+    const camposEndereco = [
+        campoLogradouro,
+        campoBairro,
+        campoLocalidade,
+        inputUf
+    ].filter(Boolean);
 
-    // =========================
-    // BUSCAR CEP NA API VIACEP
-    // =========================
+    let cepValido = false;
+    let enviandoFormulario = false;
+
+    // ----------------------------------------
+    // BUSCAR CEP
+    // ----------------------------------------
 
     async function buscarCep(cep) {
 
@@ -49,9 +59,9 @@ if (formCadastro) {
 
     }
 
-    // =========================
+    // ----------------------------------------
     // LIMPAR ENDEREÇO
-    // =========================
+    // ----------------------------------------
 
     function limparEndereco() {
 
@@ -62,10 +72,64 @@ if (formCadastro) {
 
     }
 
-    // =========================
+    // ----------------------------------------
+    // ANIMAR CAMPOS PREENCHIDOS
+    // ----------------------------------------
+
+    function animarCamposPreenchidos() {
+
+        camposEndereco.forEach((campo) => {
+
+            if (campo.value.trim() !== '') {
+
+                campo.classList.remove('campo-preenchido');
+
+                void campo.offsetWidth;
+
+                campo.classList.add('campo-preenchido');
+
+            }
+
+        });
+
+    }
+
+    // ----------------------------------------
+    // ALTERNAR CARREGAMENTO
+    // ----------------------------------------
+
+    function alternarCarregamento(carregando) {
+
+        camposEndereco.forEach((campo) => {
+
+            campo.readOnly = carregando;
+
+            campo.classList.toggle(
+                'campo-carregando',
+                carregando
+            );
+
+        });
+
+        if (btnEnviar) {
+            btnEnviar.disabled = carregando;
+        }
+
+        if (!carregando) {
+
+            animarCamposPreenchidos();
+
+            if (campoLogradouro.value === '') {
+                campoLogradouro.focus();
+            }
+
+        }
+
+    }
+
+    // ----------------------------------------
     // MÁSCARA DO CEP
-    // ACEITA APENAS NÚMEROS
-    // =========================
+    // ----------------------------------------
 
     inputCep.addEventListener('input', (evento) => {
 
@@ -92,9 +156,9 @@ if (formCadastro) {
 
     });
 
-    // =========================
-    // BUSCAR ENDEREÇO
-    // =========================
+    // ----------------------------------------
+    // CONSULTAR ENDEREÇO
+    // ----------------------------------------
 
     async function consultarEndereco() {
 
@@ -113,48 +177,61 @@ if (formCadastro) {
 
         }
 
+        alternarCarregamento(true);
+
         msgCepStatus.textContent = 'Buscando CEP...';
 
         msgCepStatus.style.color = '';
 
         limparEndereco();
 
-        const endereco = await buscarCep(cepLimpo);
+        try {
 
-        if (!endereco) {
+            const endereco = await buscarCep(cepLimpo);
 
-            cepValido = false;
+            if (!endereco) {
+
+                cepValido = false;
+
+                msgCepStatus.textContent =
+                    'CEP não encontrado. Verifique e tente novamente.';
+
+                msgCepStatus.style.color = 'red';
+
+                inputCep.classList.add('input-erro');
+
+                return false;
+
+            }
+
+            campoLogradouro.value = endereco.logradouro || '';
+            campoBairro.value = endereco.bairro || '';
+            campoLocalidade.value = endereco.localidade || '';
+            inputUf.value = endereco.uf || '';
+
+            cepValido = true;
 
             msgCepStatus.textContent =
-                'CEP não encontrado. Verifique e tente novamente.';
+                'CEP encontrado! Endereço preenchido.';
 
-            msgCepStatus.style.color = 'red';
+            msgCepStatus.style.color = 'green';
 
-            inputCep.classList.add('input-erro');
+            inputCep.classList.remove('input-erro');
 
-            return false;
+            return true;
+
+        } finally {
+
+            alternarCarregamento(false);
 
         }
 
-        campoLogradouro.value = endereco.logradouro || '';
-        campoBairro.value = endereco.bairro || '';
-        campoLocalidade.value = endereco.localidade || '';
-        inputUf.value = endereco.uf || '';
-
-        cepValido = true;
-
-        msgCepStatus.textContent =
-            'CEP encontrado! Endereço preenchido.';
-
-        msgCepStatus.style.color = 'green';
-
-        inputCep.classList.remove('input-erro');
-
-        return true;
-
     }
 
-    // Consulta quando o usuário termina de digitar o CEP
+    // ----------------------------------------
+    // CONSULTA AO SAIR DO CAMPO CEP
+    // ----------------------------------------
+
     inputCep.addEventListener('blur', async () => {
 
         const cepLimpo = inputCep.value.replace(/\D/g, '');
@@ -165,9 +242,9 @@ if (formCadastro) {
 
     });
 
-    // =========================
-    // VALIDAÇÃO DA UF
-    // =========================
+    // ----------------------------------------
+    // VALIDAR UF
+    // ----------------------------------------
 
     inputUf.addEventListener('input', (evento) => {
 
@@ -178,9 +255,9 @@ if (formCadastro) {
 
     });
 
-    // =========================
-    // VALIDAÇÃO DAS SENHAS
-    // =========================
+    // ----------------------------------------
+    // VALIDAR SENHA
+    // ----------------------------------------
 
     function validarSenha() {
 
@@ -202,7 +279,9 @@ if (formCadastro) {
 
         if (senha !== confirmarSenha) {
 
-            erroSenha.textContent = 'As senhas não coincidem!';
+            erroSenha.textContent =
+                'As senhas não coincidem!';
+
             erroSenha.style.color = 'red';
 
             inputConfirmarSenha.classList.add('input-erro');
@@ -213,7 +292,9 @@ if (formCadastro) {
 
         }
 
-        erroSenha.textContent = 'As senhas coincidem!';
+        erroSenha.textContent =
+            'As senhas coincidem!';
+
         erroSenha.style.color = 'green';
 
         inputConfirmarSenha.classList.remove('input-erro');
@@ -224,21 +305,25 @@ if (formCadastro) {
 
     }
 
-    // Verifica enquanto digita
-
     inputSenha.addEventListener('input', validarSenha);
 
     inputConfirmarSenha.addEventListener('input', validarSenha);
 
-    // =========================
-    // VALIDAÇÃO DO FORMULÁRIO
-    // =========================
+    // ----------------------------------------
+    // VALIDAR ENVIO DO FORMULÁRIO
+    // ----------------------------------------
 
     formCadastro.addEventListener('submit', async (evento) => {
 
+        if (enviandoFormulario) {
+            return;
+        }
+
+        evento.preventDefault();
+
         let formularioValido = true;
 
-        // Verifica as senhas
+        // VALIDAR SENHA
 
         if (!validarSenha()) {
 
@@ -248,7 +333,7 @@ if (formCadastro) {
 
         }
 
-        // Verifica o CEP
+        // VALIDAR CEP
 
         const cepLimpo = inputCep.value.replace(/\D/g, '');
 
@@ -267,8 +352,6 @@ if (formCadastro) {
 
         } else if (!cepValido) {
 
-            // Se ainda não foi consultado, consulta antes de enviar
-
             const resultadoCep = await consultarEndereco();
 
             if (!resultadoCep) {
@@ -281,11 +364,13 @@ if (formCadastro) {
 
         }
 
-        // Impede o envio se houver algum erro
+        // SE TUDO ESTIVER VÁLIDO
 
-        if (!formularioValido) {
+        if (formularioValido) {
 
-            evento.preventDefault();
+            enviandoFormulario = true;
+
+            formCadastro.submit();
 
         }
 

@@ -862,3 +862,42 @@ button {
     margin-top: 5px;
     min-height: 18px; /* Evita que o layout fique "pulando" quando a mensagem aparece */
 }
+
+/* ==========================================================================
+   13. UX / UI: LOADING E ANIMAÇÃO DE FEEDBACK
+   ========================================================================== */
+/* Texto de confirmação em Verde Folha */
+.texto-sucesso {
+    color: var(--cor-primaria);
+    font-weight: 600;
+}
+
+/* Visual sutil aplicado aos inputs enquanto o fetch() está em andamento */
+.grupo-input input.campo-carregando {
+    background-color: #F1F3F5;
+    color: var(--cor-texto-claro);
+    cursor: wait;
+}
+
+/* Botão desabilitado durante o carregamento */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Animação que "pisca" o campo em Verde Sálvia quando preenchido pela API */
+.campo-preenchido {
+    animation: destaquePreenchido 1.2s ease;
+}
+
+@keyframes destaquePreenchido {
+    0% {
+        background-color: var(--cor-fundo-card); /* Verde Sálvia (#E8F5E9) */
+        border-color: var(--cor-primaria);
+    }
+    100% {
+        background-color: var(--cor-branco);
+        border-color: #E0E0E0;
+    }
+}
