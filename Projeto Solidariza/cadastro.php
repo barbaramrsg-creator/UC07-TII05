@@ -17,11 +17,11 @@
             action="actions/auth_register.php"
         >
 
-            <!-- DADOS PESSOAIS E ACESSO -->
+            
             <fieldset class="grupo-secao">
                 <legend>Dados pessoais e Acesso</legend>
 
-                <!-- NOME -->
+             
                 <div class="grupo-input">
                     <label for="nome">Nome completo</label>
 
@@ -36,7 +36,7 @@
                     >
                 </div>
 
-                <!-- E-MAIL -->
+           
                 <div class="grupo-input">
                     <label for="email">E-mail</label>
 
@@ -50,6 +50,8 @@
                         required
                     >
                 </div>
+
+                
                 <div class="linha-dupla">
 
                     <div class="grupo-input">
@@ -73,8 +75,8 @@
                             type="password"
                             id="confirmar-senha"
                             name="confirmar_senha"
-                            placeholder="Minimo 6 caracteres"
-                            minlength="6"
+                            placeholder="Confirme sua senha"
+                            autocomplete="new-password"
                             required
                         >
 
@@ -89,13 +91,13 @@
 
             </fieldset>
 
+            
             <fieldset class="grupo-secao">
                 <legend>Endereço para coleta</legend>
 
-                <!-- CEP E BAIRRO -->
+          
                 <div class="linha-dupla">
 
-                    <!-- CEP -->
                     <div class="grupo-input">
                         <label for="cep">CEP</label>
 
@@ -105,6 +107,8 @@
                             name="cep"
                             placeholder="Ex: 12345-678"
                             maxlength="9"
+                            inputmode="numeric"
+                            autocomplete="postal-code"
                             required
                         >
 
@@ -117,7 +121,6 @@
                         </small>
                     </div>
 
-                    <!-- BAIRRO -->
                     <div class="grupo-input">
                         <label for="bairro">Bairro</label>
 
@@ -132,7 +135,7 @@
 
                 </div>
 
-                <!-- LOGRADOURO -->
+              
                 <div class="grupo-input">
                     <label for="logradouro">Logradouro</label>
 
@@ -146,10 +149,8 @@
                     >
                 </div>
 
-                <!-- CIDADE E UF -->
                 <div class="linha-dupla">
 
-                    <!-- CIDADE -->
                     <div class="grupo-input">
                         <label for="localidade">Cidade</label>
 
@@ -163,7 +164,6 @@
                         >
                     </div>
 
-                    <!-- ESTADO -->
                     <div class="grupo-input">
                         <label for="uf">Estado</label>
 
@@ -181,13 +181,13 @@
 
             </fieldset>
 
+      
             <button type="submit" class="btn-sustentavel btn-grande">
                 Cadastrar
             </button>
 
         </form>
 
-        <!-- RODAPÉ DO FORMULÁRIO -->
         <div class="rodape-form">
             <p>
                 Já tem uma conta?
@@ -198,6 +198,8 @@
     </section>
 
 </main>
+
+            <!-- O QUE ESTAVA FALTANDO  -->
 
 <script src="assets/js/validacao.js"></script>
 

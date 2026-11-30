@@ -3,7 +3,7 @@
 
 <main class="conteudo-principal">
 
-
+    <!-- SEÇÃO PRINCIPAL -->
     <section class="hero-section">
 
         <div class="hero-textos">

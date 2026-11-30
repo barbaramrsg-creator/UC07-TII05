@@ -6,6 +6,5 @@
 </footer>
 <script src="../assets/js/script.js"></script>
 <script src="../assets/js/validacao.js"></script>
-<script src="../assets/js/viacep"></script>
 </body>
 </html>
