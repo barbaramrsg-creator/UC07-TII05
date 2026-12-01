@@ -901,3 +901,27 @@ button:disabled {
         border-color: #E0E0E0;
     }
 }
+
+/* ==========================================================================
+   14. ALERTAS DE FEEDBACK DO BACK-END
+   ========================================================================== */
+.alerta {
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.alerta-erro {
+    background-color: #FFEBEE;
+    color: #C62828;
+    border: 1px solid #EF9A9A;
+}
+
+.alerta-sucesso {
+    background-color: var(--cor-fundo-card); /* Verde Sálvia */
+    color: var(--cor-primaria);              /* Verde Folha */
+    border: 1px solid #A5D6A7;
+}

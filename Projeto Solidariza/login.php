@@ -12,6 +12,19 @@
                 <p>Acesse sua conta para acompanhar ou registrar doações.</p>
             </div>
 
+            <?php
+            if (isset($_GET['success']) && $_GET['success'] === 'cadastro') {
+
+                $mensagemSucesso = [
+                    'cadastro' => 'Cadastro realizado com sucesso! Agora você pode fazer login.',
+                ];
+
+                $texto = $mensagemSucesso[$_GET['success']] ?? 'Operação realizada com sucesso.';
+
+                echo "<div class='alerta-sucesso'>" . htmlspecialchars($texto) . "</div>";
+            }
+            ?>
+
             <form
                 id="form-login"
                 class="formulario"
@@ -21,6 +34,7 @@
 
                 <div class="grupo-input">
                     <label for="email">E-mail</label>
+
                     <input
                         type="email"
                         id="email"
@@ -33,6 +47,7 @@
 
                 <div class="grupo-input">
                     <label for="senha">Senha</label>
+
                     <input
                         type="password"
                         id="senha"
