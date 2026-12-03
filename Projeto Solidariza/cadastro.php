@@ -25,7 +25,7 @@
             $erro = $_GET['error'];
             $texto = $mensagemErro[$erro] ?? 'Ocorreu um erro desconhecido.';
 
-            echo "<div class='alerta-erro'>" . htmlspecialchars($texto) . "</div>";
+            echo "<div class='alerta alerta-erro'>" . htmlspecialchars($texto) . "</div>";
         }
         ?>
 
@@ -196,6 +196,7 @@
             <button type="submit" class="btn-sustentavel btn-grande">
                 Cadastrar
             </button>
+
 
         </form>
 

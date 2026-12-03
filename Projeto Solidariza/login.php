@@ -21,7 +21,7 @@
 
                 $texto = $mensagemSucesso[$_GET['success']] ?? 'Operação realizada com sucesso.';
 
-                echo "<div class='alerta-sucesso'>" . htmlspecialchars($texto) . "</div>";
+                echo "<div class=' alerta alerta-sucesso'>" . htmlspecialchars($texto) . "</div>";
             }
             ?>
 
