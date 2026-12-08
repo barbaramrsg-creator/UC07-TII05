@@ -42,7 +42,7 @@ if ($estalogado) {
 
                 <ul class="menu-links" id="menu-links">
                     <li><a href="index.php">INÍCIO</a></li>
-                    <li><a href="#campanhas">CAMPANHAS</a></li>
+                   <li><a href="index.php#campanhas">CAMPANHAS</a></li>
 
                     <?php if ($estalogado): ?>
 
@@ -57,8 +57,7 @@ if ($estalogado) {
                    
                     <li><a href="login.php">ENTRAR</a></li>
                     <li><a href="cadastro.php" class="btn-sustentavel btn-pequeno">
-                        CADASTRAR
-                    </a></li>
+                        CADASTRAR</a></li>
                     <?php endif; ?>
                 </ul>
 

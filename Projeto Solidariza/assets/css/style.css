@@ -236,6 +236,26 @@ button {
     height: 60px;
 }
 
+
+/* Botão pequeno do cabeçalho */
+.btn-pequeno {
+    padding: 10px 22px;
+    font-size: 0.95rem;
+    min-width: 0;
+    height: auto;
+    white-space: nowrap;
+}
+
+/* Botão cadastrar: sem movimento no hover */
+.cabecalho-principal .navbar .menu-links li a.btn-sustentavel.btn-pequeno:hover,
+.cabecalho-principal .navbar .menu-links li a.btn-sustentavel.btn-pequeno:focus-visible {
+    background: var(--verde);
+    color: var(--branco);
+    transform: none;
+    box-shadow: none;
+}
+
+
 .btn-secundario {
     background: transparent;
     color: var(--verde);
@@ -932,6 +952,56 @@ button:disabled {
     display: flex;
     justify-content: center;
     width: 100%;
+    margin: 20px auto 0;
+}
+
+
+/* =========================================
+   BOTÃO CADASTRAR - CABEÇALHO
+   ========================================= */
+
+.cabecalho-principal .navbar .menu-links li a.btn-sustentavel.btn-pequeno {
+    background-color: var(--verde) !important;
+    color: var(--branco) !important;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 22px;
+    width: auto;
+    height: auto;
+
+    border-radius: 8px;
+    white-space: nowrap;
+
+    transform: none !important;
+    box-shadow: none !important;
+    transition: none !important;
+}
+
+/* Mantém o botão igual ao passar o mouse */
+.cabecalho-principal .navbar .menu-links li a.btn-sustentavel.btn-pequeno:hover,
+.cabecalho-principal .navbar .menu-links li a.btn-sustentavel.btn-pequeno:focus-visible {
+    background-color: var(--verde) !important;
+    color: var(--branco) !important;
+
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+
+
+/* =========================================
+   CENTRALIZAR BOTÕES DOS FORMULÁRIOS
+   LOGIN E CADASTRO
+   ========================================= */
+
+.card-form button[type="submit"],
+.card-form input[type="submit"] {
+    display: block;
+    width: fit-content;
+    min-width: 300px;
     margin: 20px auto 0;
 }
 
