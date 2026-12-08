@@ -1,4 +1,15 @@
+<?php 
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+$estalogado = isset($_SESSION['usuario_id']);
 
+$primeiro_nome = '';
+if ($estalogado) {
+    $primeiro_nome = explode(' ', $_SESSION['usuario_nome']);
+    $primeiro_nome = $primeiro_nome[0];
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -32,8 +43,23 @@
                 <ul class="menu-links" id="menu-links">
                     <li><a href="index.php">INÍCIO</a></li>
                     <li><a href="#campanhas">CAMPANHAS</a></li>
+
+                    <?php if ($estalogado): ?>
+
+  <li>
+    <a href="painel.php" class="link-entrar">
+        Olá, <?php echo htmlspecialchars($_SESSION['usuario_nome']); ?>
+    </a>
+</li>
+                    <li><a href="actions/aut_logout.php">SAIR</a></li>
+                    <?php else: ?>
+                       
+                   
                     <li><a href="login.php">ENTRAR</a></li>
-                    <li><a href="cadastro.php">CADASTRAR</a></li>
+                    <li><a href="cadastro.php" class="btn-sustentavel btn-pequeno">
+                        CADASTRAR
+                    </a></li>
+                    <?php endif; ?>
                 </ul>
 
             </nav>
@@ -55,9 +81,5 @@
         );
     });
 </script>
-
-
-
-
 
 

@@ -71,7 +71,6 @@
     </section>
 
 
-    <!-- CAMPANHAS ATIVAS -->
     <section id="campanhas" class="vitrine-campanhas">
 
         <div class="cabecalho-secao">
@@ -81,7 +80,7 @@
 
         <div class="grid-campanhas">
 
-            <!-- PRIMEIRO CARD -->
+
             <article class="card-campanha">
 
                 <span class="badge-status ativa">Ativa</span>
@@ -102,7 +101,7 @@
             </article>
 
 
-            <!-- SEGUNDO CARD -->
+   
             <article class="card-campanha">
 
                 <span class="badge-status ativa">Ativa</span>

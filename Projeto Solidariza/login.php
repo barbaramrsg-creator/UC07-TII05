@@ -24,7 +24,21 @@
                 echo "<div class=' alerta alerta-sucesso'>" . htmlspecialchars($texto) . "</div>";
             }
             ?>
+<?php
+if (isset($_GET['error'])) {
 
+    $mensagensErro = [
+        'campos_vazios' => 'Informe o e-mail e a senha.',
+        'credenciais_incorretas' => 'E-mail ou senha incorretos. Verifique seus dados ou faça login novamente.',
+        'sistema' => 'Erro ao tentar autenticar. Tente novamente.'
+        
+       
+    ];
+
+   $textoErro = $mensagensErro[$_GET['error']] ?? 'Não foi possível realizar o login. Tente novamente.';
+    echo "<div class='alerta alerta-erro'>" . htmlspecialchars($textoErro) . "</div>";
+}
+?>
             <form
                 id="form-login"
                 class="formulario"
