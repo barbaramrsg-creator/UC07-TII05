@@ -44,6 +44,31 @@ insert into campanhas (titulo, descricao, status) values
 ('Moveis que transformam', 'Doe moveis usados e eletrodomésticos em bom estado.', 'ativa');
 
 
+describe usuarios;
+select * from usuarios;
 
+USE solidariza;
+
+ALTER TABLE usuarios
+ADD COLUMN cidade VARCHAR(100) NULL AFTER bairro;
+
+select * from campanhas;
+select id, titulo, descricao,status from campanhas where status ='ativa' order by id desc;
+
+
+
+
+update campanhas set status ="encerrada" where id =4;
+update campanhas set status="encerrada" where id=2 ;
+
+insert into campanhas (titulo, descricao, status)
+values (
+    'Campanha teste',
+    'Teste de campanha inativa',
+    'encerrada'
+);
+
+
+drop table campanhas;
 
 
